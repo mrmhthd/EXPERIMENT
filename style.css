@@ -1,0 +1,688 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+h1 {
+    color: rgb(156, 59, 75);
+    -webkit-text-stroke: 0.2px rgb(247, 241, 241);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    margin-top: 150px;
+}
+
+p {
+    display: flex;
+    justify-content: center;
+    color: rgb(5, 5, 5);
+}
+
+h4 {
+    display: flex;
+    justify-content: center;
+    font-family: "Courier New", Courier, monospace;
+    color: rgb(5, 5, 5);
+}
+
+body {
+    background-color: rgb(248, 248, 248);
+}
+
+
+/* CHEST */
+
+.chest {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* BIRTHDAY SCREEN */
+
+#gameScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("images/Confetti-on-Transparent-Background-Graphics-25767441-1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+}
+
+#chestContainer {
+    position: relative;
+    width: 120px;
+    margin: auto;
+}
+
+#chest {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin: auto;
+    cursor: pointer;
+}
+
+#chibiMariem {
+    display: none;
+    position: absolute;
+    width: 90px;
+    height: auto;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    margin-bottom: -120px;
+    z-index: 100;
+}
+
+#startScout {
+    margin-top: 20px;
+}
+
+
+/* SCOUT SCREEN */
+
+#scoutScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: black;
+}
+
+
+/* CAMPSITE BACKGROUND */
+
+#campScene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("images/level 1/camp.jpg");
+    background-size: 120%;
+    background-position: left;
+    background-repeat: no-repeat;
+
+    display: block;
+    z-index: 1;
+}
+
+
+/* MOVING OBJECTS */
+
+#campObjects {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+
+/* BACKPACK */
+
+#backpack {
+    position: absolute;
+    width: 160px;
+    top: 40%;
+    left: 39%;
+    cursor: pointer;
+}
+
+
+/* MAP */
+
+#scoutObjects {
+    position: absolute;
+    top: 55%;
+    left: calc(39% + 150px);
+    display: flex;
+    gap: 10px;
+}
+
+#scoutObjects img {
+    height: auto;
+    cursor: pointer;
+}
+
+#map {
+    width: 60px;
+}
+
+
+/* CRUMPLED PAPER */
+
+#crumpledPaper {
+    position: absolute;
+    width: 65px;
+    height: auto;
+    top: 20%;
+    left: 110%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+
+/* OBJECT OPENING WINDOW */
+
+#objectWindow {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 200;
+}
+
+
+/* OPENED MAP */
+
+#openedObject {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+
+/* OPENED PAPER CONTAINER */
+
+#openedPaperContainer {
+    position: relative;
+    width: 92vw;
+    height: 88vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* OPENED PAPER IMAGE */
+
+#openedPaperImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* MORSE CODE */
+
+#morseCode {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 62%;
+
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: clamp(9px, 1.3vw, 15px);
+    font-weight: bold;
+    line-height: 2;
+
+    overflow-wrap: break-word;
+    color: black;
+}
+
+
+/* CLOSE BUTTON */
+
+#closeObject {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 210;
+}
+
+
+/* INVENTORY */
+
+#inventory {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(80, 60, 45, 0.85);
+    padding: 10px;
+    border-radius: 15px;
+
+    z-index: 150;
+}
+
+.inventorySlot {
+    width: 65px;
+    height: 65px;
+    border: 2px solid white;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#inventoryMap,
+#inventoryPaper {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+
+/* NAVIGATION BUTTONS */
+
+#navigation {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: none;
+    gap: 160px;
+
+    z-index: 160;
+}
+
+#navigation button {
+    width: 60px;
+    height: 50px;
+    font-size: 30px;
+    font-weight: bold;
+
+    background-color: rgba(80, 60, 45, 0.85);
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+
+/* MIMI'S PAPER PUZZLE */
+
+#objectWindow.paper-mode {
+    flex-direction: column;
+    gap: 5px;
+    padding: 35px 10px 10px;
+    box-sizing: border-box;
+}
+
+#objectWindow.paper-mode #openedPaperContainer {
+    width: 92vw;
+    height: 62vh;
+    flex-shrink: 0;
+}
+
+#mimiQuestion {
+    width: min(90vw, 500px);
+    text-align: center;
+    z-index: 205;
+}
+
+#mimiConversation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#mimiPortrait {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+#mimiBubble {
+    background: white;
+    color: rgb(156, 59, 75);
+    padding: 12px 18px;
+    border-radius: 18px;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    max-width: 300px;
+}
+
+#answerArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#messageAnswer {
+    padding: 10px;
+    width: 65%;
+    max-width: 300px;
+
+    border: 2px solid rgb(156, 59, 75);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#checkAnswer {
+    padding: 10px 14px;
+    background: rgb(156, 59, 75);
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#answerFeedback {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 8px 0;
+    text-align: center;
+}
+
+
+/* MIMI'S GAME EXPLANATION */
+
+#mimiExplanation {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    max-width: 550px;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    z-index: 300;
+}
+
+#explanationPortrait {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+#explanationBubble {
+    background: white;
+    color: rgb(156, 59, 75);
+    padding: 18px 22px;
+    border-radius: 20px;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    max-width: 100%;
+
+    border: 2px solid rgb(156, 59, 75);
+}
+
+#explanationNext {
+    padding: 12px 25px;
+    background: rgb(156, 59, 75);
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* NEW DOOR ARROW */
+
+#doorArrow {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 60px;
+    height: 60px;
+    font-size: 35px;
+    font-weight: bold;
+
+    background-color: rgba(80, 60, 45, 0.85);
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 12px;
+    cursor: pointer;
+    z-index: 180;
+}
+
+
+/* DOOR SCENE */
+
+#doorScene {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("images/level 1/doorscout.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 170;
+    cursor: pointer;
+}
+
+#doorScene > #doorImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ROPE ON THE DOOR */
+
+#doorRope {
+    position: absolute !important;
+    width: 18% !important;
+    height: auto !important;
+
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    object-fit: contain !important;
+    z-index: 175;
+    pointer-events: none;
+}
+
+
+/* DOOR PUZZLE */
+
+#doorPuzzle {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 85%;
+    max-width: 300px;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+
+    z-index: 190;
+}
+
+#doorMimiConversation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+}
+
+#doorMimiPortrait {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+}
+
+#doorMimiBubble {
+    background: white;
+    color: rgb(156, 59, 75);
+    padding: 5px 8px;
+    border-radius: 10px;
+
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-weight: bold;
+
+    max-width: 160px;
+    text-align: center;
+}
+
+#doorPhrase {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px black;
+
+    margin: 2px 0;
+    text-align: center;
+}
+
+#doorAnswerArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+#doorAnswer {
+    padding: 5px;
+    width: 130px;
+    max-width: 50vw;
+
+    border: 1px solid rgb(156, 59, 75);
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+#submitDoorAnswer {
+    padding: 6px 8px;
+    background: rgb(156, 59, 75);
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* INSPECT THE CAUSE BUTTON */
+
+#inspectCause {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 14px 24px;
+
+    background-color: rgb(156, 59, 75);
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 12px;
+
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 180;
+}
+
+
+/* FINAL WINNING SCENE */
+
+#finalScene {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("images/level 1/images.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 500;
+}
+
+#finalMimi {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+#finalMessage {
+    background: white;
+    color: rgb(156, 59, 75);
+
+    padding: 20px 25px;
+    margin: 15px;
+
+    border: 2px solid rgb(156, 59, 75);
+    border-radius: 20px;
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+
+    text-align: center;
+    line-height: 1.6;
+
+    max-width: 80%;
+}

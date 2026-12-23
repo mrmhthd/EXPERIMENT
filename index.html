@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <title>My website</title>
+</head>
+
+<body>
+
+    <!-- LOCKED SCREEN -->
+    <div id="lockedScreen" style="display: none;">
+        <h1>WELCOME,</h1>
+        <p>a little something is waiting for you <br> your adventure begins at midnight</p>
+        <h4 id="countdown">Loading...</h4>
+        <img src="images/coffre.png" alt="Closed chest" class="chest">
+    </div>
+
+
+    <!-- BIRTHDAY SCREEN -->
+    <div id="gameScreen">
+        <h1>HAPPY BIRTHDAY 💓</h1>
+
+        <p>
+            seventeenth candle, <br>
+            locks crumble, <br>
+            the game, can you handle?
+        </p>
+
+        <br>
+
+        <div id="chestContainer">
+            <img src="images/coffre.png" alt="Chest" id="chest">
+
+            <img src="images/chibi mariem.png"
+                 alt="Chibi Mariem"
+                 id="chibiMariem">
+
+            <button id="startScout" style="display: none;">
+                LET'S BEGIN!
+            </button>
+        </div>
+    </div>
+
+
+    <!-- LEVEL 1: SCOUT -->
+    <div id="scoutScreen" style="display: none;">
+
+        <!-- CAMPSITE -->
+        <div id="campScene">
+            <div id="campObjects">
+
+                <img src="images/level 1/bag.png"
+                     alt="Backpack"
+                     id="backpack">
+
+                <div id="scoutObjects" style="display: none;">
+                    <img src="images/level 1/mapsclosed.png"
+                         alt="Map"
+                         id="map">
+                </div>
+
+                <img src="images/level 1/crumbledpaper.png"
+                     alt="Crumpled paper"
+                     id="crumpledPaper">
+
+            </div>
+        </div>
+
+
+        <!-- OBJECT WINDOW -->
+        <div id="objectWindow" style="display: none;">
+
+            <button id="closeObject">✕</button>
+
+            <img src=""
+                 alt="Opened map"
+                 id="openedObject"
+                 style="display: none;">
+
+            <div id="openedPaperContainer" style="display: none;">
+
+                <img src="images/level 1/noteopened.png"
+                     alt="Opened paper"
+                     id="openedPaperImage">
+
+                <div id="morseCode">
+                    -.- . . .--. / .- / .--. . -.
+                    <br>
+                    .- -. -.. / .--. .- .--. . .-.
+                    <br>
+                    -... -.-- / -.-- --- ..- .-.
+                    <br>
+                    ... .. -.. .
+                    <br>
+                    -.-- --- ..- .----. .-.. .-.. / -. . . -..
+                    <br>
+                    - .... . --
+                </div>
+            </div>
+
+
+            <!-- MIMI'S QUESTION -->
+            <div id="mimiQuestion" style="display: none;">
+
+                <div id="mimiConversation">
+                    <img src="images/level 1/chibimrm.png"
+                         alt="Mimi"
+                         id="mimiPortrait">
+
+                    <div id="mimiBubble">
+                        OMG, A NOTE?! What does it say?
+                    </div>
+                </div>
+
+                <div id="answerArea">
+                    <input type="text"
+                           id="messageAnswer"
+                           placeholder="Type your translation here...">
+
+                    <button id="checkAnswer">CHECK ANSWER</button>
+                </div>
+
+                <p id="answerFeedback"></p>
+            </div>
+        </div>
+
+
+        <!-- INVENTORY -->
+        <div id="inventory" style="display: none;">
+
+            <div class="inventorySlot">
+                <img src="" alt="Collected map" id="inventoryMap">
+            </div>
+
+            <div class="inventorySlot" id="paperSlot" style="display: none;">
+                <img src="" alt="Collected paper" id="inventoryPaper">
+            </div>
+
+        </div>
+
+
+        <!-- CAMPSITE NAVIGATION -->
+        <div id="navigation" style="display: none;">
+            <button id="leftButton">←</button>
+            <button id="rightButton">→</button>
+        </div>
+
+
+        <!-- DOOR ARROW -->
+        <button id="doorArrow" style="display: none;">➜</button>
+
+
+        <!-- MIMI'S EXPLANATION -->
+        <div id="mimiExplanation" style="display: none;">
+
+            <img src="images/level 1/chibimrm.png"
+                 alt="Mimi"
+                 id="explanationPortrait">
+
+            <div id="explanationBubble">
+                I bet you're confused... let me explain!
+            </div>
+
+            <button id="explanationNext">NEXT</button>
+        </div>
+
+
+        <!-- DOOR SCENE -->
+        <div id="doorScene" style="display: none;">
+
+            <img src="images/level 1/doorscout.jpg"
+                 alt="Door scene"
+                 id="doorImage">
+
+            <img src="images/level 1/ropedone.png"
+                 alt="Rope hooked to the door"
+                 id="doorRope"
+                 style="display: none;">
+
+            <button id="inspectCause" style="display: none;">
+                INSPECT THE CAUSE
+            </button>
+
+
+            <!-- ROPE PUZZLE -->
+            <div id="doorPuzzle" style="display: none;">
+
+                <div id="doorMimiConversation">
+
+                    <img src="images/level 1/chibimrm.png"
+                         alt="Mimi"
+                         id="doorMimiPortrait">
+
+                    <div id="doorMimiBubble">
+                        Finish the blank to undo the rope.
+                    </div>
+
+                </div>
+
+                <p id="doorPhrase">c'est un sujet de honte...</p>
+
+                <div id="doorAnswerArea">
+
+                    <input type="text"
+                           id="doorAnswer"
+                           placeholder="Complete the sentence...">
+
+                    <button id="submitDoorAnswer">SUBMIT</button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- END OF SCOUT SCREEN -->
+
+
+    <!-- FINAL WINNING SCENE -->
+    <!-- IMPORTANT: THIS IS OUTSIDE scoutScreen! -->
+
+    <div id="finalScene" style="display: none;">
+
+        <img src="images/level 1/chibimrm.png"
+             id="finalMimi"
+             alt="Mimi">
+
+        <div id="finalMessage">
+            Congrats! You've won the game.
+            <br>
+            Your hint is the 7th of June.
+            <br>
+            Work hard!
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
